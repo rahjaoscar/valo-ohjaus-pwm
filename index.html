@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101010">
+<title>PWM-testi</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body { margin: 0; min-height: 100%; background: #101010; color: #F2F2F2;
+    font-family: Montserrat, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 500; }
+  body { padding: calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 14px); }
+  #tausta { position: fixed; left: 50%; top: 50%; width: min(100vw, 520px); aspect-ratio: 1; transform: translate(-50%, -50%);
+    background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAFoAWgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD50ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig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/a39aobqXzDQBbe4Zupqu8hNR7s0hOaAAnNHSkooAXcaMmkooCwUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf//Z) center / cover; filter: brightness(.38); z-index: -1; border-radius: 50%; }
+  main { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .palkki { display: flex; align-items: center; justify-content: space-between; height: 32px; font-size: 13px; color: #A0A0A0; }
+  .linkki { display: flex; align-items: center; gap: 8px; }
+  .piste { width: 10px; height: 10px; border-radius: 5px; background: #FF2020; }
+  .piste.ok { background: #10F020; }
+  .tulot span { margin-left: 10px; color: #555A61; letter-spacing: 1px; }
+  .tulot span.on { color: #10F020; }
+  .otsake { text-align: center; font-size: 17px; letter-spacing: 2px; margin: 2px 0 2px; }
+  .kortti { background: rgba(30, 34, 40, .74); border: 2px solid rgba(30, 34, 40, .74); border-radius: 18px; padding: 12px 14px; }
+  .pieni { font-size: 13px; color: #A0A0A0; }
+  .nimi { font-size: 16px; letter-spacing: 1px; }
+
+  .chipit { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .chip { height: 40px; border-radius: 12px; background: rgba(60, 66, 74, .6); border: 2px solid transparent;
+    display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; }
+  .chip:active { background: #4A5058; }
+  .chip.valittu { border-color: #10F020; color: #10F020; }
+  .taajuusRivi { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+  .taajuusRivi input { flex: 1; height: 40px; border-radius: 12px; border: 2px solid #3A4048; background: rgba(20,22,26,.8);
+    color: #F2F2F2; font: inherit; font-size: 16px; padding: 0 12px; user-select: text; -webkit-user-select: text; }
+
+  .lahto .ylarivi { display: flex; justify-content: space-between; align-items: baseline; }
+  .lahto .arvo { font-size: 22px; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+  .lahto .arvo.on { color: #FFF3C0; text-shadow: 0 0 12px rgba(255, 220, 120, .6); }
+  .lahto .pulssi { font-size: 13px; color: #A0A0A0; text-align: right; font-variant-numeric: tabular-nums; }
+  .saadin { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .askel { width: 44px; height: 40px; border-radius: 12px; background: rgba(60, 66, 74, .6); display: flex;
+    align-items: center; justify-content: center; font-size: 20px; cursor: pointer; flex: none; }
+  .askel:active { background: #4A5058; }
+  input[type=range] { flex: 1; -webkit-appearance: none; appearance: none; height: 40px; background: transparent; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #3A4048; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 13px;
+    background: #F2F2F2; margin-top: -10px; box-shadow: 0 0 8px rgba(0,0,0,.6); }
+  .pikat { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+  .pikat .chip { height: 34px; font-size: 13px; margin: 0; }
+
+  .rivi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .nappi { height: 52px; display: flex; align-items: center; justify-content: center; font-size: 16px; letter-spacing: 2px;
+    border-radius: 26px; padding: 0; cursor: pointer; }
+  .nappi:active { background: #4A5058; }
+  #yhdista.ok { color: #10F020; border-color: #10F020; }
+  #sammuta.varmista { color: #FF2020; border-color: #FF2020; }
+  #viesti { text-align: center; font-size: 13px; color: #A0A0A0; min-height: 18px; }
+  .vihje { font-size: 12px; color: #80868E; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="tausta"></div>
+<main>
+  <div class="palkki">
+    <div class="linkki"><div class="piste" id="piste"></div><span id="linkkiTeksti">EI YHTEYTTÄ</span></div>
+    <div class="tulot" id="tulot"><span>IGN</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+  </div>
+  <div class="otsake">PWM-TESTI</div>
+
+  <div class="rivi">
+    <div class="kortti nappi" id="yhdista">YHDISTÄ</div>
+    <div class="kortti nappi" id="kaikkiPois">KAIKKI POIS</div>
+  </div>
+
+  <div class="kortti">
+    <div class="ylarivi" style="display:flex;justify-content:space-between;align-items:baseline">
+      <div class="nimi">TAAJUUS</div><div class="pieni" id="jakso"></div>
+    </div>
+    <div class="chipit" id="taajuudet"></div>
+    <div class="taajuusRivi">
+      <input id="taajuusKentta" type="number" inputmode="numeric" min="20" max="5000" placeholder="20–5000 Hz">
+      <div class="chip" id="taajuusAseta" style="width:90px">ASETA</div>
+    </div>
+  </div>
+
+  <div class="kortti lahto" id="kaikki">
+    <div class="ylarivi"><div class="nimi">KAIKKI LÄHDÖT</div><div class="arvo" id="kaikkiArvo">–</div></div>
+    <div class="saadin">
+      <div class="askel" data-d="-1">−</div>
+      <input type="range" id="kaikkiLiuku" min="0" max="1000" step="1" value="0">
+      <div class="askel" data-d="1">+</div>
+    </div>
+  </div>
+
+  <div id="lahdot" style="display:flex;flex-direction:column;gap:10px"></div>
+
+  <div class="rivi">
+    <div class="kortti nappi" id="sammuta">SAMMUTA</div>
+    <div class="kortti nappi" id="ajastin" style="font-size:13px;letter-spacing:1px;color:#A0A0A0">–</div>
+  </div>
+  <div id="viesti"></div>
+  <div class="vihje">
+    Liukusäädin: 0,1 % tarkkuus. − / + = 0,1 %, pitkä painallus = 1 %.<br>
+    Pulssi = lähdön päälläoloaika yhdellä jaksolla. Hae oskilloskoopilla lyhin pulssi, jolla lähtö vielä kytkeytyy kunnolla.<br>
+    HENGITYS = kirkkaus nousee ja laskee 2 s jaksolla asetettuun arvoon asti.
+  </div>
+</main>
+
+<script>
+// =====================================================================
+//  PWM-testislave – puhelinohjaus (Web Bluetooth). iPhone: Bluefy-selain.
+//  Tekstikäskyt: F<hz>, D<n>,<promille>, A<promille>, H<n>,<0|1>, X, S, ?
+// =====================================================================
+const PALVELU = '7a6c1001-5f3e-4c7a-9d2b-0b1d4a9e5f10';
+const RX      = '7a6c1002-5f3e-4c7a-9d2b-0b1d4a9e5f10';
+const TX      = '7a6c1003-5f3e-4c7a-9d2b-0b1d4a9e5f10';
+const LAHTOJA = 6;
+const TAAJUUDET = [50, 100, 150, 200, 300, 500, 1000, 2000];
+const PIKAT = [0, 10, 50, 250, 1000];          // promille
+
+const tila = { yhteys: false, f: 200, d: Array(LAHTOJA).fill(0), h: Array(LAHTOJA).fill(false), tulot: 0, ign: 0, off: -1 };
+const muokattu = {};                           // avain -> aika: oma muutos voittaa hetken slaven tilan
+let rx = null, laite = null;
+
+const $ = id => document.getElementById(id);
+const viesti = t => { $('viesti').textContent = t || ''; };
+const pros = pm => (pm / 10).toFixed(1).replace('.', ',') + ' %';
+function pulssi(pm, f) {
+  if (pm <= 0) return 'pois';
+  if (pm >= 1000) return 'jatkuva';
+  const us = pm / 1000 * 1e6 / f;
+  return us >= 1000 ? (us / 1000).toFixed(2).replace('.', ',') + ' ms' : Math.round(us) + ' µs';
+}
+
+// ---------------- Lähetys: vain uusin arvo per avain, yksi kirjoitus kerrallaan ----------------
+const jono = new Map();
+let kirjoittaa = false;
+function laheta(avain, teksti) {
+  if (!rx) return;
+  jono.set(avain, teksti);
+  if (!kirjoittaa) tyhjenna();
+}
+async function tyhjenna() {
+  kirjoittaa = true;
+  while (jono.size && rx) {
+    const [avain, teksti] = jono.entries().next().value;
+    jono.delete(avain);
+    try { await rx.writeValueWithoutResponse(new TextEncoder().encode(teksti)); }
+    catch (e) { try { await rx.writeValue(new TextEncoder().encode(teksti)); } catch (e2) { viesti('Lähetys epäonnistui'); } }
+  }
+  kirjoittaa = false;
+}
+
+// ---------------- UI ----------------
+function luoUI() {
+  const t = $('taajuudet');
+  TAAJUUDET.forEach(f => {
+    const c = document.createElement('div');
+    c.className = 'chip'; c.textContent = f >= 1000 ? (f / 1000) + ' kHz' : f + ' Hz'; c.dataset.f = f;
+    c.onclick = () => asetaTaajuus(f);
+    t.appendChild(c);
+  });
+  $('taajuusAseta').onclick = () => {
+    const f = parseInt($('taajuusKentta').value, 10);
+    if (f >= 20 && f <= 5000) { asetaTaajuus(f); $('taajuusKentta').blur(); }
+    else viesti('Taajuus 20–5000 Hz');
+  };
+
+  const l = $('lahdot');
+  for (let i = 0; i < LAHTOJA; i++) {
+    const k = document.createElement('div');
+    k.className = 'kortti lahto';
+    k.innerHTML = `
+      <div class="ylarivi"><div class="nimi">OUT${i + 1}</div><div class="arvo" id="arvo${i}">0,0 %</div></div>
+      <div class="pulssi" id="pulssi${i}"></div>
+      <div class="saadin">
+        <div class="askel" data-d="-1">−</div>
+        <input type="range" id="liuku${i}" min="0" max="1000" step="1" value="0">
+        <div class="askel" data-d="1">+</div>
+      </div>
+      <div class="pikat">
+        ${PIKAT.map(p => `<div class="chip" data-p="${p}">${p === 0 ? 'POIS' : pros(p).replace(',0 %', ' %')}</div>`).join('')}
+      </div>
+      <div class="chip" id="heng${i}" style="margin-top:8px;height:36px">HENGITYS</div>`;
+    l.appendChild(k);
+    const liuku = k.querySelector('input');
+    liuku.oninput = () => asetaDuty(i, +liuku.value);
+    kytkeAskeleet(k, () => tila.d[i], v => asetaDuty(i, v));
+    k.querySelectorAll('.pikat .chip').forEach(c => c.onclick = () => asetaDuty(i, +c.dataset.p));
+    k.querySelector('#heng' + i).onclick = () => {
+      tila.h[i] = !tila.h[i]; muokattu['h' + i] = Date.now();
+      laheta('h' + i, `H${i},${tila.h[i] ? 1 : 0}`); piirra();
+    };
+  }
+  const kl = $('kaikkiLiuku');
+  kl.oninput = () => asetaKaikki(+kl.value);
+  kytkeAskeleet($('kaikki'), () => +kl.value, asetaKaikki);
+
+  $('yhdista').onclick = () => (tila.yhteys ? katkaise() : yhdista());
+  $('kaikkiPois').onclick = () => {
+    for (let i = 0; i < LAHTOJA; i++) { tila.d[i] = 0; tila.h[i] = false; muokattu['d' + i] = muokattu['h' + i] = Date.now(); }
+    $('kaikkiLiuku').value = 0;
+    laheta('x', 'X'); piirra();
+  };
+  let varmistus = 0;
+  $('sammuta').onclick = () => {
+    if (!tila.yhteys) return;
+    if (tila.ign) { viesti('Virta-avain päällä: sammutus estetty'); return; }
+    if (Date.now() - varmistus < 3000) { laheta('s', 'S'); varmistus = 0; viesti('Sammutetaan…'); }
+    else { varmistus = Date.now(); viesti('Paina uudelleen 3 s sisällä'); setTimeout(piirra, 3100); }
+    piirra(varmistus);
+  };
+  piirra();
+}
+
+// − / + : napautus 0,1 %, pidetään pohjassa -> 1 % välein toistuva
+function kytkeAskeleet(kortti, nykyinen, aseta) {
+  kortti.querySelectorAll('.askel').forEach(a => {
+    const d = +a.dataset.d;
+    let ajastin = null, toisto = null, pitka = false;
+    const alas = e => {
+      e.preventDefault(); pitka = false;
+      ajastin = setTimeout(() => { pitka = true; toisto = setInterval(() => aseta(rajaa(nykyinen() + d * 10)), 150); }, 400);
+    };
+    const ylos = e => {
+      e.preventDefault(); clearTimeout(ajastin); clearInterval(toisto);
+      if (!pitka) aseta(rajaa(nykyinen() + d));
+    };
+    a.addEventListener('pointerdown', alas);
+    a.addEventListener('pointerup', ylos);
+    a.addEventListener('pointerleave', () => { clearTimeout(ajastin); clearInterval(toisto); });
+  });
+}
+const rajaa = v => Math.max(0, Math.min(1000, v));
+
+function asetaDuty(i, pm) {
+  tila.d[i] = pm; muokattu['d' + i] = Date.now();
+  laheta('d' + i, `D${i},${pm}`); piirra();
+}
+function asetaKaikki(pm) {
+  $('kaikkiLiuku').value = pm;
+  for (let i = 0; i < LAHTOJA; i++) { tila.d[i] = pm; muokattu['d' + i] = Date.now(); }
+  for (let i = 0; i < LAHTOJA; i++) jono.delete('d' + i);
+  laheta('a', `A${pm}`); piirra();
+}
+function asetaTaajuus(f) {
+  tila.f = f; muokattu.f = Date.now();
+  laheta('f', `F${f}`); piirra();
+}
+
+function piirra(varmistus) {
+  $('piste').className = 'piste' + (tila.yhteys ? ' ok' : '');
+  $('linkkiTeksti').textContent = tila.yhteys ? 'BLE YHDISTETTY' : 'EI YHTEYTTÄ';
+  $('yhdista').textContent = tila.yhteys ? 'KATKAISE' : 'YHDISTÄ';
+  $('yhdista').className = 'kortti nappi' + (tila.yhteys ? ' ok' : '');
+  const t = $('tulot').children;
+  t[0].className = tila.ign ? 'on' : '';
+  for (let i = 0; i < 4; i++) t[i + 1].className = (tila.tulot >> i) & 1 ? 'on' : '';
+
+  document.querySelectorAll('#taajuudet .chip').forEach(c => c.classList.toggle('valittu', +c.dataset.f === tila.f));
+  const jakso = 1000 / tila.f;
+  $('jakso').textContent = `${tila.f} Hz · jakso ${jakso >= 1 ? jakso.toFixed(2).replace('.', ',') + ' ms' : Math.round(jakso * 1000) + ' µs'}`
+    + ` · 0,1 % = ${pulssi(1, tila.f)}`;
+
+  const kaikkiSamat = tila.d.every(v => v === tila.d[0]);
+  $('kaikkiArvo').textContent = kaikkiSamat ? pros(tila.d[0]) : 'eri';
+  for (let i = 0; i < LAHTOJA; i++) {
+    const a = $('arvo' + i);
+    a.textContent = pros(tila.d[i]);
+    a.className = 'arvo' + (tila.d[i] > 0 ? ' on' : '');
+    $('pulssi' + i).textContent = 'pulssi ' + pulssi(tila.d[i], tila.f) + (tila.h[i] ? ' · hengitys' : '');
+    const l = $('liuku' + i);
+    if (document.activeElement !== l && +l.value !== tila.d[i]) l.value = tila.d[i];
+    document.querySelectorAll(`#lahdot .kortti:nth-child(${i + 1}) .pikat .chip`)
+      .forEach(c => c.classList.toggle('valittu', +c.dataset.p === tila.d[i]));
+    $('heng' + i).classList.toggle('valittu', tila.h[i]);
+  }
+
+  $('sammuta').className = 'kortti nappi' + (varmistus ? ' varmista' : '');
+  $('sammuta').textContent = varmistus ? 'VAHVISTA' : 'SAMMUTA';
+  let aj = '–';
+  if (tila.yhteys) {
+    if (tila.off === 0) aj = 'SAMMUU';
+    else if (tila.off < 0) aj = 'IGN PÄÄLLÄ';
+    else aj = 'SAMMUU ' + (tila.off >= 60 ? Math.ceil(tila.off / 60) + ' MIN' : tila.off + ' S');
+  }
+  $('ajastin').textContent = aj;
+}
+
+// ---------------- Slaven tila ----------------
+function lueTila(teksti) {
+  const k = {};
+  teksti.split(';').forEach(o => { const [a, b] = o.split('='); k[a] = b; });
+  const nyt = Date.now(), tuore = a => nyt - (muokattu[a] || 0) < 1200;
+  if (k.F && !tuore('f')) tila.f = +k.F;
+  if (k.D) k.D.split(',').forEach((v, i) => { if (!tuore('d' + i)) tila.d[i] = +v; });
+  if (k.H) [...k.H].forEach((v, i) => { if (!tuore('h' + i)) tila.h[i] = v === '1'; });
+  if (k.I !== undefined) tila.tulot = +k.I;
+  if (k.G !== undefined) tila.ign = +k.G;
+  if (k.O !== undefined) tila.off = +k.O;
+  if (tila.d.every(v => v === tila.d[0]) && document.activeElement !== $('kaikkiLiuku')) $('kaikkiLiuku').value = tila.d[0];
+  piirra();
+}
+
+// ---------------- BLE ----------------
+async function yhdista() {
+  if (!navigator.bluetooth) { viesti('Selain ei tue Bluetoothia. iPhonessa käytä Bluefy-selainta.'); return; }
+  try {
+    viesti('Haetaan…');
+    laite = await navigator.bluetooth.requestDevice({ filters: [{ services: [PALVELU] }] });
+    laite.addEventListener('gattserverdisconnected', irti);
+    const gatt = await laite.gatt.connect();
+    const palvelu = await gatt.getPrimaryService(PALVELU);
+    rx = await palvelu.getCharacteristic(RX);
+    const tx = await palvelu.getCharacteristic(TX);
+    tx.addEventListener('characteristicvaluechanged', e => lueTila(new TextDecoder().decode(e.target.value)));
+    await tx.startNotifications();
+    tila.yhteys = true;
+    viesti('');
+    laheta('?', '?');
+    piirra();
+  } catch (e) {
+    viesti(e.name === 'NotFoundError' ? '' : 'Yhteys epäonnistui: ' + e.message);
+  }
+}
+function katkaise() { if (laite && laite.gatt.connected) laite.gatt.disconnect(); else irti(); }
+function irti() {
+  rx = null; tila.yhteys = false; jono.clear();
+  viesti('Yhteys katkesi – lähdöt jäävät ennalleen');
+  piirra();
+}
+
+luoUI();
+</script>
+</body>
+</html>
